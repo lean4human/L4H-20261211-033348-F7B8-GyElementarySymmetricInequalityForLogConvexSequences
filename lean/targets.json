@@ -16,7 +16,7 @@
         "en": {
           "statement": "Let $(x_k)_{k\\ge 1}$ be a log-convex sequence of positive real numbers, and let $n,p,j$ be integers with $1\\le j\\le p\\le n$. For $m\\ge 0$, write $X_m=(x_1,\\ldots,x_m)$, where $X_0$ is empty. The elementary symmetric polynomial $e_d(X_m)$ is the coefficient of $t^d$ in $\\prod_{i=1}^{m}(1+x_i t)$, so $e_0(X_m)=1$.\n\nDoes the following inequality hold for every such sequence and triple?\n$$\n\\frac{e_{n-p}(X_n)e_{p-j}(X_p)}\n     {e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})}\n\\le\n\\frac{e_{n-j}(X_n)}{e_{n-j}(X_{n-1})}.\n$$",
           "title": "Gy’s elementary symmetric polynomial inequality for log-convex sequences",
-          "value": "The conjecture compares the change in elementary symmetric polynomial values when a positive log-convex sequence is extended by one term. It asks whether two extension ratios at different degrees and prefix lengths are bounded by a single extension ratio at their combined degree."
+          "value": "The conjecture compares extension ratios for elementary symmetric polynomials of a positive log-convex sequence. It asks whether the product of two extension ratios is at most the extension ratio at their combined degree."
         },
         "zh": {
           "statement": "设 $(x_k)_{k\\ge 1}$ 是正实数构成的对数凸序列，整数 $n,p,j$ 满足 $1\\le j\\le p\\le n$。对 $m\\ge 0$，记 $X_m=(x_1,\\ldots,x_m)$，其中 $X_0$ 为空。初等对称多项式 $e_d(X_m)$ 是 $\\prod_{i=1}^{m}(1+x_i t)$ 中 $t^d$ 的系数，因此 $e_0(X_m)=1$。\n\n下列不等式对每个满足条件的序列和指标三元组都成立吗？\n$$\n\\frac{e_{n-p}(X_n)e_{p-j}(X_p)}\n     {e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})}\n\\le\n\\frac{e_{n-j}(X_n)}{e_{n-j}(X_{n-1})}.\n$$",
@@ -31,8 +31,8 @@
         "locator": "Section 3, printed page 6, the first displayed inequality in Conjecture 3.1 and the sentence reversing both inequalities for log-convex sequences.",
         "path": "README.md",
         "prior_credit": "René Gy proposed this reversal and proved the special cases stated in Theorem 3.1.",
-        "revision": "8bb73430265fd5f482fe2003296413689dcc1655",
-        "sha256": "ef3290408d79b8aecc36c32947158d4b5ac470808c9a01a4df68a855c83bbb47"
+        "revision": "393e0526805b782a27d69347648bc5ff3ab9394d",
+        "sha256": "bb3873d5d6d676d4ab703ba0c8ae4c4c9840dacd56407ce19605da6116d90650"
       },
       "state": "preparing",
       "target_digest": "9d6f28a1cb49e593b7c4004dbb1a57d2a990b92867b3f12c17b0447c440bf843"
