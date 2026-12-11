@@ -24,6 +24,30 @@
           "value": "这个猜想比较正实数对数凸序列的前缀延长一项时，初等对称多项式的数值变化。它问在不同次数和前缀长度下得到的两个延长比值之积，是否以总次数对应的延长比值为上界。"
         }
       },
+      "review": {
+        "boundary_cases": "允许两个相邻指标相同，所得不等式为等号。零长度前缀只在此处用到零次值，值为一。",
+        "correspondence": {
+          "conclusion": "两个初等对称前缀延长比值的乘积不超过合并次数的延长比值。各项前缀、次数与末句反向均逐项核对。",
+          "correspondence": "读取正索引处的实数并补入任意零项，合法整数指标转成自然数。所用自然数差等于原文的整数差。",
+          "definitions": "冻结稿按原文公式三点二取生成函数的系数，Lean 则在从第一项起的有限前缀上求初等对称多项式的值。",
+          "hypotheses": "任意正实数对数凸序列与任意从一开始按非严格次序排列的三指标。相邻项比较逐位置成立。",
+          "reviewer": "site-review-LJBIk5Buw2JEKexelWSMzw9HcoiP0bNP1lB2QEgfhR0",
+          "scope": "本题覆盖原作者提出的初等对称对数凸分支的所有指标。完全齐次分支、对数凹分支与第十六页问题各有原文定位。",
+          "source_statement": "René Gy 期刊原文第六页的猜想三点一给出两条不等式，末句要求对数凸时反转方向。本题对应第一条及该末句。"
+        },
+        "dependencies": "目标只导入 Mathlib，使用实数、自然数、有限索引、初等对称多项式和求值。",
+        "domains": "输入在所有正整数处为实数，正性与局部对数凸性均逐位置要求。前缀长度与次数以自然数表示。",
+        "evidence": {
+          "audit_sha256": "43b62d8e9a7bdc3c315e9e529f5b8553a36dc8041ead38a737011f29c6a445e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2f90a8111502102ce771c414c0aede8aa1e081c4b02a7dcdee33fbb4d6518977"
+        },
+        "nonvacuity": "恒一序列满足两项输入条件，每个分母因子的次数不超过前缀长度并具有正值。",
+        "preparer": "site-publication-393e0526805b782a27d69347648bc5ff3ab9394d",
+        "reviewer": "site-review-LJBIk5Buw2JEKexelWSMzw9HcoiP0bNP1lB2QEgfhR0",
+        "source_sha256": "bb3873d5d6d676d4ab703ba0c8ae4c4c9840dacd56407ce19605da6116d90650",
+        "target_digest": "9d6f28a1cb49e593b7c4004dbb1a57d2a990b92867b3f12c17b0447c440bf843"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "393e0526805b782a27d69347648bc5ff3ab9394d",
         "sha256": "bb3873d5d6d676d4ab703ba0c8ae4c4c9840dacd56407ce19605da6116d90650"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d6f28a1cb49e593b7c4004dbb1a57d2a990b92867b3f12c17b0447c440bf843"
     }
   }
