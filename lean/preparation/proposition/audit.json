@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最早参与的值为第一项，前缀长度为零时评估空变量上的常数项。",
+      "clause": "positive-real-sequence",
+      "conclusion": "在任意满足两个前提的序列上比较前缀比值，正性覆盖各次数允许的分母因子。",
+      "definitions": "自然数到实数的函数只在正整数处有数学含义，索引零为可任意补入的哑项。",
+      "dependencies": "使用 Mathlib 的实数与自然数体系以及有限索引，无需额外序列约定。",
+      "hypotheses": "前缀中的每个实数均严格大于零，另由独立前提表达整个序列的对数凸性。",
+      "nonvacuity": "全取一的常数序列或任意正首项的正公比几何序列都满足两个前提。",
+      "quantifiers": "任取一个正整数起始的实数序列，并对每个正整数位置分别施加严格正性。",
+      "scope_and_credit": "正实数序列的限制引自 René Gy 猜想三点一首句，末句改变其曲率条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许两个相邻指标相等，三者全相等时所有出现的初等对称次数均为零。",
+      "clause": "ordered-indices",
+      "conclusion": "对每个合法三元组均要求同一初等对称不等式，所有次数差均为非负。",
+      "definitions": "由于最小指标至少为一，原文允许的整数三元组可等价地用自然数表示。",
+      "dependencies": "Lean 自然数减法在所有出现的位置都对应原文整数差，因为各差都非负。",
+      "hypotheses": "指标从小到大依次为 j、p、n，其中 j 至少为一，按原文次序约束。",
+      "nonvacuity": "三个指标都取一满足条件，取六、四、二则得到严格内部且超出定理三点一。",
+      "quantifiers": "在每条合格序列上对任意三个指标作全称量化，三个非严格关系逐一列出。",
+      "scope_and_credit": "非严格的指标范围来自 René Gy 猜想三点一，作者在证明特例时只排除了平凡等号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零次初等对称值是空积一，其中也包括空前缀上的值，故端点表达仍有定义。",
+      "clause": "elementary-prefix",
+      "conclusion": "每个分式因子均对指定前缀的同一次数求值，前缀缩短时其次数保持不变。",
+      "definitions": "生成函数选取每个因子的常数项或线性项，次数对应子集大小，和有限变量的初等对称求值一致。",
+      "dependencies": "依赖 Mathlib 有限变量的 esymm 与实数求值，有限索引的值加一转换为原文索引。",
+      "hypotheses": "有限变量的第一个取值来自序列第一项，最后一个取值为前缀末项，各项继承严格正性。",
+      "nonvacuity": "每个分母的次数均有足够多的可选变量，故至少有一个正乘积项，零次乘积也为一。",
+      "quantifiers": "前缀长度与次数都是自然数，公式对比较中出现的所有长度和次数使用同一个定义。",
+      "scope_and_credit": "原文第六页公式三点二固定生成函数，第五页严格递增指标确定选取的乘积恰有相应次数的因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一个局部约束使用前三个正整数位置，局部等号也属于对数凸条件。",
+      "clause": "adjacent-log-convexity",
+      "conclusion": "原文末句据此反转第一个比值不等式，要求比值乘积至多为合并次数的比值。",
+      "definitions": "中间项的平方小于等于前后两项乘积，这就是正实数序列的离散对数凸性。",
+      "dependencies": "只使用实数的平方、乘法与序关系，索引由自然数加法给出。",
+      "hypotheses": "对数凸条件与严格正性分别给出，无需单调、严格对数凸或初项归一化条件。",
+      "nonvacuity": "正公比的几何序列在每个局部约束取等号，恒一序列给出一例。",
+      "quantifiers": "对从一开始的所有整数位置统一要求相邻三项满足平方与两端乘积的比较。",
+      "scope_and_credit": "René Gy 在猜想末句明写对数凸版本，第七页定理三点一的末句也包含这个方向。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 j 等于 p 或 p 等于 n 时一个左因子为一，另一个比值和右比值完全相同。",
+      "clause": "reversed-elementary-ratios",
+      "conclusion": "Lean 使用小于等于，复现原文末句反转后的第一条不等式，且保留真实除法。",
+      "definitions": "左分式将两个延长比值合并为乘积，右分式使用两次数之和，六个取值的前缀与次数均保持。",
+      "dependencies": "依赖实数除法和有限初等对称多项式求值，命题文件只导入 Mathlib。",
+      "hypotheses": "正项和递增指标确保三个分母因子严格为正，两个独立谓词表达正性和对数凸性。",
+      "nonvacuity": "恒一序列和合法指标满足前提，且所有分母有正值，减去一的前缀也不会产生未定义的比值。",
+      "quantifiers": "对所有满足两个序列前提的输入以及合法整数指标都断言显示式成立。",
+      "scope_and_credit": "来源是 René Gy 明提的初等对称对数凸分支。定理三点一只覆盖相应的特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 p 或 n 等于一时，出现的空前缀只需零次值，避免任何零分母。",
+      "clause": "positive-denominators-and-boundaries",
+      "conclusion": "因此两个左比值能按实数除法合并为一个分式，并在任一相邻指标相等时得到等号。",
+      "definitions": "分母的三个次数分别不超过 n 减一、p 减一和 n 减一，零次项按空积定义。",
+      "dependencies": "分母正性由自然数次序、初等对称子集表达和实数乘法推得，直接使用冻结式中的除法。",
+      "hypotheses": "由 j 至少为一且 n 不小于 p、p 不小于 j 可得次数界，严格正的输入使每项乘积为正。",
+      "nonvacuity": "三个分母所需的各个子集存在，恒一序列也提供同时满足假设的合法输入。",
+      "quantifiers": "所有允许的序列及指标均须涵盖在边界分析内，尤其不能将原文的非严格次序改为严格。",
+      "scope_and_credit": "边界来自 René Gy 猜想三点一的指标范围，原文在定理三点一前称这些情形为平凡情形。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2f90a8111502102ce771c414c0aede8aa1e081c4b02a7dcdee33fbb4d6518977",
+  "repository": "lean4human/L4H-20261211-033348-F7B8-GyElementarySymmetricInequalityForLogConvexSequences",
+  "reviewer_operation": "site-review-LJBIk5Buw2JEKexelWSMzw9HcoiP0bNP1lB2QEgfhR0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文第六页猜想三点一的首句给出全称输入和指标范围，第一条显示式固定六个初等对称值，末句明确反转方向。第五页定义和第六页公式三点二维持相同的有限前缀和次数，涵盖零次值。现版冻结稿和 Lean 涵盖严格正性、逐位置的相邻对数凸条件、完整指标范围、两侧比值及边界。原作者的完全齐次和对数凹分支另有原文定位。第七至十二页的部分结果归功于 René Gy。",
+  "source_digest": "bb3873d5d6d676d4ab703ba0c8ae4c4c9840dacd56407ce19605da6116d90650",
+  "target_id": "proposition"
+}
