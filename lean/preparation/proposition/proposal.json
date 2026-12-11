@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(x_k)_{k\\ge 1}$ be a log-convex sequence of positive real numbers,",
+      "id": "positive-real-sequence",
+      "lean_fragment": "∀ x : ℕ → ℝ,\n    (∀ k : ℕ, 1 ≤ k → 0 < x k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $n,p,j$ be integers with $1\\le j\\le p\\le n$.",
+      "id": "ordered-indices",
+      "lean_fragment": "∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 0$, write $X_m=(x_1,\\ldots,x_m)$, where $X_0$ is empty. The elementary symmetric polynomial $e_d(X_m)$ is the coefficient of $t^d$ in $\\prod_{i=1}^{m}(1+x_i t)$, so $e_0(X_m)=1$.",
+      "id": "elementary-prefix",
+      "lean_fragment": "let elementary (m d : ℕ) : ℝ :=\n        MvPolynomial.eval (fun i : Fin m => x (i.val + 1)) (MvPolynomial.esymm (Fin m) ℝ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Log-convexity means $x_{k+1}^2\\le x_k x_{k+2}$ for every integer $k\\ge 1$.",
+      "id": "adjacent-log-convexity",
+      "lean_fragment": "(∀ k : ℕ, 1 ≤ k → x (k + 1) ^ 2 ≤ x k * x (k + 2)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every such sequence and triple?\n$$\n\\frac{e_{n-p}(X_n)e_{p-j}(X_p)}\n     {e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})}\n\\le\n\\frac{e_{n-j}(X_n)}{e_{n-j}(X_{n-1})}.\n$$",
+      "id": "reversed-elementary-ratios",
+      "lean_fragment": "(elementary n (n - p) * elementary p (p - j)) /\n          (elementary (n - 1) (n - p) * elementary (p - 1) (p - j)) ≤\n        elementary n (n - j) / elementary (n - 1) (n - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every factor in a denominator has degree at most its prefix length and is positive. The question includes $j=p$ and $p=n$.",
+      "id": "positive-denominators-and-boundaries",
+      "lean_fragment": "    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n      let elementary (m d : ℕ) : ℝ :=\n        MvPolynomial.eval (fun i : Fin m => x (i.val + 1)) (MvPolynomial.esymm (Fin m) ℝ d)\n      (elementary n (n - p) * elementary p (p - j)) /\n          (elementary (n - 1) (n - p) * elementary (p - 1) (p - j)) ≤\n        elementary n (n - j) / elementary (n - 1) (n - j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-393e0526805b782a27d69347648bc5ff3ab9394d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the conjectured inequality for every log-convex sequence of positive real numbers and every allowed triple of indices. It evaluates the elementary symmetric polynomials on finite prefixes.",
+      "credit": "René Gy proposed the log-convex reversal in the elementary symmetric branch of Conjecture 3.1 and proved the special cases in Theorem 3.1 of his 2026 paper.",
+      "motivation": "The conjecture compares extension ratios for elementary symmetric polynomials of a positive log-convex sequence. It asks whether the product of two extension ratios is at most the extension ratio at their combined degree.",
+      "statement": "Let $(x_k)_{k\\ge 1}$ be a log-convex sequence of positive real numbers, and let $n,p,j$ be integers with $1\\le j\\le p\\le n$. For $m\\ge 0$, write $X_m=(x_1,\\ldots,x_m)$, where $X_0$ is empty. The elementary symmetric polynomial $e_d(X_m)$ is the coefficient of $t^d$ in $\\prod_{i=1}^{m}(1+x_i t)$, so $e_0(X_m)=1$.\n\nDoes the following inequality hold for every such sequence and triple?\n$$\n\\frac{e_{n-p}(X_n)e_{p-j}(X_p)}\n     {e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})}\n\\le\n\\frac{e_{n-j}(X_n)}{e_{n-j}(X_{n-1})}.\n$$",
+      "title": "Gy’s elementary symmetric polynomial inequality for log-convex sequences"
+    },
+    "zh": {
+      "contribution": "Lean 命题将初等对称多项式求值写在有限前缀上，并保留任意正实数对数凸序列、任意合法指标和边界情形。",
+      "credit": "René Gy 在二〇二六年论文的猜想三点一提出初等对称不等式的对数凸反向，并在定理三点一证明若干特例。",
+      "motivation": "这个猜想比较正实数对数凸序列的前缀延长一项时，初等对称多项式的数值变化。它问在不同次数和前缀长度下得到的两个延长比值之积，是否以总次数对应的延长比值为上界。",
+      "statement": "设 $(x_k)_{k\\ge 1}$ 是正实数构成的对数凸序列，整数 $n,p,j$ 满足 $1\\le j\\le p\\le n$。对 $m\\ge 0$，记 $X_m=(x_1,\\ldots,x_m)$，其中 $X_0$ 为空。初等对称多项式 $e_d(X_m)$ 是 $\\prod_{i=1}^{m}(1+x_i t)$ 中 $t^d$ 的系数，因此 $e_0(X_m)=1$。\n\n下列不等式对每个满足条件的序列和指标三元组都成立吗？\n$$\n\\frac{e_{n-p}(X_n)e_{p-j}(X_p)}\n     {e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})}\n\\le\n\\frac{e_{n-j}(X_n)}{e_{n-j}(X_{n-1})}.\n$$",
+      "title": "Gy 关于对数凸序列的初等对称多项式不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-033348-F7B8-GyElementarySymmetricInequalityForLogConvexSequences",
+  "review_scope": {
+    "boundary_cases": "允许两个相邻指标相同，所得不等式为等号。零长度前缀只在此处用到零次值，值为一。",
+    "correspondence": {
+      "conclusion": "两个初等对称前缀延长比值的乘积不超过合并次数的延长比值。各项前缀、次数与末句反向均逐项核对。",
+      "correspondence": "读取正索引处的实数并补入任意零项，合法整数指标转成自然数。所用自然数差等于原文的整数差。",
+      "definitions": "冻结稿按原文公式三点二取生成函数的系数，Lean 则在从第一项起的有限前缀上求初等对称多项式的值。",
+      "hypotheses": "任意正实数对数凸序列与任意从一开始按非严格次序排列的三指标。相邻项比较逐位置成立。",
+      "reviewer": "site-review-LJBIk5Buw2JEKexelWSMzw9HcoiP0bNP1lB2QEgfhR0",
+      "scope": "本题覆盖原作者提出的初等对称对数凸分支的所有指标。完全齐次分支、对数凹分支与第十六页问题各有原文定位。",
+      "source_statement": "René Gy 期刊原文第六页的猜想三点一给出两条不等式，末句要求对数凸时反转方向。本题对应第一条及该末句。"
+    },
+    "dependencies": "目标只导入 Mathlib，使用实数、自然数、有限索引、初等对称多项式和求值。",
+    "domains": "输入在所有正整数处为实数，正性与局部对数凸性均逐位置要求。前缀长度与次数以自然数表示。",
+    "nonvacuity": "恒一序列满足两项输入条件，每个分母因子的次数不超过前缀长度并具有正值。",
+    "preparer": "site-publication-393e0526805b782a27d69347648bc5ff3ab9394d",
+    "reviewer": "site-review-LJBIk5Buw2JEKexelWSMzw9HcoiP0bNP1lB2QEgfhR0",
+    "source_sha256": "bb3873d5d6d676d4ab703ba0c8ae4c4c9840dacd56407ce19605da6116d90650",
+    "target_digest": "9d6f28a1cb49e593b7c4004dbb1a57d2a990b92867b3f12c17b0447c440bf843"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 3, printed page 6, the first displayed inequality in Conjecture 3.1 and the sentence reversing both inequalities for log-convex sequences.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed this reversal and proved the special cases stated in Theorem 3.1.",
+    "revision": "393e0526805b782a27d69347648bc5ff3ab9394d",
+    "sha256": "bb3873d5d6d676d4ab703ba0c8ae4c4c9840dacd56407ce19605da6116d90650"
+  },
+  "source_digest": "bb3873d5d6d676d4ab703ba0c8ae4c4c9840dacd56407ce19605da6116d90650",
+  "sources": {
+    "README.md": {
+      "sha256": "bb3873d5d6d676d4ab703ba0c8ae4c4c9840dacd56407ce19605da6116d90650"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ → ℝ,\n    (∀ k : ℕ, 1 ≤ k → 0 < x k) →\n    (∀ k : ℕ, 1 ≤ k → x (k + 1) ^ 2 ≤ x k * x (k + 2)) →\n    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n      let elementary (m d : ℕ) : ℝ :=\n        MvPolynomial.eval (fun i : Fin m => x (i.val + 1)) (MvPolynomial.esymm (Fin m) ℝ d)\n      (elementary n (n - p) * elementary p (p - j)) /\n          (elementary (n - 1) (n - p) * elementary (p - 1) (p - j)) ≤\n        elementary n (n - j) / elementary (n - 1) (n - j)\n",
+    "state": "preparing",
+    "target_digest": "9d6f28a1cb49e593b7c4004dbb1a57d2a990b92867b3f12c17b0447c440bf843"
+  },
+  "target_id": "proposition"
+}
